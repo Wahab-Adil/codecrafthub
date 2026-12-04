@@ -1,0 +1,32 @@
+[
+  {
+    "id": "crs_1a2b3c4d",
+    "name": "JavaScript Essentials",
+    "description": "Learn variables, functions, arrays, objects, and the event loop with hands-on exercises.",
+    "instructor": "Ada Lovelace",
+    "target_date": "2026-01-15",
+    "status": "Completed",
+    "createdAt": "2025-11-02T09:15:00.000Z",
+    "updatedAt": "2025-11-20T14:02:00.000Z"
+  },
+  {
+    "id": "crs_5e6f7g8h",
+    "name": "Node.js and Express Fundamentals",
+    "description": "Build REST APIs with Express, middleware, routing, and JSON file storage.",
+    "instructor": "Grace Hopper",
+    "target_date": "2026-02-10",
+    "status": "In Progress",
+    "createdAt": "2025-11-18T11:40:00.000Z",
+    "updatedAt": "2025-12-01T08:25:00.000Z"
+  },
+  {
+    "id": "crs_9i0j1k2l",
+    "name": "Generative AI for Developers",
+    "description": "Use GenAI tools to design APIs, generate tests, and document full-stack projects.",
+    "instructor": "Alan Turing",
+    "target_date": "2026-03-01",
+    "status": "Not Started",
+    "createdAt": "2025-11-28T16:05:00.000Z",
+    "updatedAt": "2025-11-28T16:05:00.000Z"
+  }
+]
