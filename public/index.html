@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>CodeCraftHub — Learning Dashboard</title>
+<title>CodeCraftHub - Learning Dashboard</title>
 <style>
   /* ============================================================
      CodeCraftHub Dashboard — HTML + CSS + JS in one file
@@ -134,10 +134,35 @@
   .btn:active { transform: translateY(1px); }
   .btn:disabled { opacity: .55; cursor: not-allowed; }
   .btn-primary {
-    background: linear-gradient(140deg, var(--brand), var(--brand-2));
-    color: #fff; box-shadow: 0 10px 22px rgba(108,140,255,.32);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #ffffff;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 22px rgba(108,140,255,.32);
   }
-  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(102,126,234,.45);
+  }
+  .btn-success {
+    background: linear-gradient(135deg, #38ef7d 0%, #11998e 100%);
+    color: #ffffff;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 22px rgba(17,153,142,.32);
+  }
+  .btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(56,239,125,.45);
+  }
   .btn-ghost { background: var(--panel); border-color: var(--line); color: var(--text); }
   .btn-ghost:hover { border-color: #3a4780; }
   .btn-danger { background: rgba(255,107,129,.13); border-color: rgba(255,107,129,.4); color: #ff9aa8; }
@@ -416,7 +441,7 @@
       </div>
       <footer style="padding:16px 0 0;background:none">
         <button type="button" class="btn btn-ghost" id="btn-cancel">Cancel</button>
-        <button type="submit" class="btn btn-primary" id="btn-save">Save course</button>
+        <button type="submit" class="btn btn-success" id="btn-save">Save course</button>
       </footer>
     </form>
   </div>
@@ -654,7 +679,7 @@
         '</td>' +
         '<td><div class="row-actions">' +
           '<button class="btn btn-ghost btn-sm" data-action="edit">Edit</button>' +
-          '<button class="btn btn-danger btn-sm" data-action="delete">Delete</button>' +
+          '<button class="btn btn-danger btn-sm" style="background-color:#e74c3c; color:#ffffff; border:none;" data-action="delete">Delete</button>' +
         '</div></td>' +
       '</tr>';
     }).join("");
