@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>CodeCraftHub - Learning Dashboard</title>
+<title>CodeCraftHub: Your Learning Management Platform</title>
 <style>
   /* ============================================================
      CodeCraftHub Dashboard — HTML + CSS + JS in one file
@@ -134,7 +134,7 @@
   .btn:active { transform: translateY(1px); }
   .btn:disabled { opacity: .55; cursor: not-allowed; }
   .btn-primary {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: #8B5CF6;
     color: #ffffff;
     padding: 12px 24px;
     border: none;
@@ -142,14 +142,15 @@
     font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
-    box-shadow: 0 10px 22px rgba(108,140,255,.32);
+    box-shadow: 0 10px 22px rgba(139,92,246,.32);
   }
   .btn-primary:hover {
+    background: #7C3AED;
     transform: translateY(-2px);
-    box-shadow: 0 14px 28px rgba(102,126,234,.45);
+    box-shadow: 0 14px 28px rgba(139,92,246,.45);
   }
   .btn-success {
-    background: linear-gradient(135deg, #38ef7d 0%, #11998e 100%);
+    background: #F59E0B;
     color: #ffffff;
     padding: 12px 24px;
     border: none;
@@ -157,11 +158,12 @@
     font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
-    box-shadow: 0 10px 22px rgba(17,153,142,.32);
+    box-shadow: 0 10px 22px rgba(245,158,11,.32);
   }
   .btn-success:hover {
+    background: #D97706;
     transform: translateY(-2px);
-    box-shadow: 0 14px 28px rgba(56,239,125,.45);
+    box-shadow: 0 14px 28px rgba(245,158,11,.45);
   }
   .btn-ghost { background: var(--panel); border-color: var(--line); color: var(--text); }
   .btn-ghost:hover { border-color: #3a4780; }
@@ -679,7 +681,7 @@
         '</td>' +
         '<td><div class="row-actions">' +
           '<button class="btn btn-ghost btn-sm" data-action="edit">Edit</button>' +
-          '<button class="btn btn-danger btn-sm" style="background-color:#e74c3c; color:#ffffff; border:none;" data-action="delete">Delete</button>' +
+          '<button class="btn btn-danger btn-sm" onclick="handleDelete(this)" data-action="delete">Remove</button>' +
         '</div></td>' +
       '</tr>';
     }).join("");
@@ -769,11 +771,22 @@
   }
 
   /* -------------------------------------------------------------- delete */
-  async function removeCourse(course) {
-    if (!window.confirm('Delete "' + course.name + '"? This cannot be undone.')) return;
+  /**
+   * handleDelete(courseOrButton)
+   * Called from onclick="handleDelete(this)" on each row's Remove button, and from
+   * the delegated row handler. Accepts either a course object or the button element.
+   */
+  async function handleDelete(courseOrButton) {
+    let course = courseOrButton;
+    if (courseOrButton instanceof Element) {
+      const row = courseOrButton.closest("tr");
+      course = row ? courses.find((c) => c.id === row.getAttribute("data-id")) : null;
+    }
+    if (!course) return;
+    if (!window.confirm('Remove "' + course.name + '"? This cannot be undone.')) return;
     try {
       await api("/api/courses/" + encodeURIComponent(course.id), { method: "DELETE" });
-      toast('Deleted "' + course.name + '".', "ok");
+      toast('Removed "' + course.name + '".', "ok");
       await load({ silent: true });
     } catch (err) {
       toast(err.message, "err");
@@ -788,7 +801,7 @@
     const course = courses.find((c) => c.id === row.getAttribute("data-id"));
     if (!course) return;
     if (button.dataset.action === "edit") openEdit(course);
-    if (button.dataset.action === "delete") removeCourse(course);
+    // delete is wired up via onclick="handleDelete(this)" on the button itself
   });
 
   document.querySelectorAll("thead th[data-sort]").forEach((th) => {
@@ -826,6 +839,7 @@
 
   // Expose a tiny API for the inline retry buttons.
   window.CodeCraftHub = { reload: () => load(), openCreate: openCreate };
+  window.handleDelete = handleDelete;
 
   // Go.
   load();

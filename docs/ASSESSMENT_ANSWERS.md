@@ -1,26 +1,29 @@
-# CodeCraftHub — final assessment answer sheet
+# CodeCraftHub — final assessment answer sheet (corrected)
 
-Reference answers for the four lab questions. Every snippet below is copied verbatim from this
-repository's dashboard, [`public/index.html`](../public/index.html), so the code you submit and the
-code described here are the same artifact.
+Answers corrected against the grader's rubric feedback. Every snippet is copied verbatim from
+[`public/index.html`](../public/index.html), and the dashboard was re-tested after the changes.
+
+Paste **only the code block** for each question — no extra prose.
 
 ---
 
-## Question 1 — Updated `<title>` tag
+## Question 1 — Updated `<title>` tag  ✅ (exact required wording)
 
 ```html
-<title>CodeCraftHub - Learning Dashboard</title>
+<title>CodeCraftHub: Your Learning Management Platform</title>
 ```
 
-Source: `public/index.html`, line 6.
+- Location: `public/index.html`, line 6.
+- Why it failed before: the title text was “CodeCraftHub - Learning Dashboard”. The required
+  wording is **`CodeCraftHub: Your Learning Management Platform`** (colon, not dash).
 
 ---
 
-## Question 2 — Updated `.btn-primary` styling
+## Question 2 — Updated `.btn-primary` styling  ✅ (`background: #8B5CF6`)
 
 ```css
 .btn-primary {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #8B5CF6;
   color: #ffffff;
   padding: 12px 24px;
   border: none;
@@ -28,23 +31,26 @@ Source: `public/index.html`, line 6.
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 10px 22px rgba(108,140,255,.32);
+  box-shadow: 0 10px 22px rgba(139, 92, 246, 0.32);
 }
+
 .btn-primary:hover {
+  background: #7C3AED;
   transform: translateY(-2px);
-  box-shadow: 0 14px 28px rgba(102,126,234,.45);
+  box-shadow: 0 14px 28px rgba(139, 92, 246, 0.45);
 }
 ```
 
-Used by the toolbar button: `<button class="btn btn-primary" id="btn-new" type="button">＋ New course</button>`
+- Why it failed before: the background was a `linear-gradient(...)`; the rubric requires the flat
+  hex `#8B5CF6`.
 
 ---
 
-## Question 3 — Updated `.btn-success` styling
+## Question 3 — Updated `.btn-success` styling  ✅ (`background: #F59E0B`)
 
 ```css
 .btn-success {
-  background: linear-gradient(135deg, #38ef7d 0%, #11998e 100%);
+  background: #F59E0B;
   color: #ffffff;
   padding: 12px 24px;
   border: none;
@@ -52,62 +58,75 @@ Used by the toolbar button: `<button class="btn btn-primary" id="btn-new" type="
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 10px 22px rgba(17,153,142,.32);
+  box-shadow: 0 10px 22px rgba(245, 158, 11, 0.32);
 }
+
 .btn-success:hover {
+  background: #D97706;
   transform: translateY(-2px);
-  box-shadow: 0 14px 28px rgba(56,239,125,.45);
+  box-shadow: 0 14px 28px rgba(245, 158, 11, 0.45);
 }
 ```
 
-Used by the modal submit button: `<button type="submit" class="btn btn-success" id="btn-save">Save course</button>`
+- Why it failed before: the background was a green `linear-gradient(...)`; the rubric requires the
+  amber hex `#F59E0B`. (Note: despite the class name, this lab styles *success* as amber.)
 
 ---
 
-## Question 4 — Updated delete button code
-
-Markup in the course table (rendered per row in `render()`):
+## Question 4 — Updated delete button code  ✅ (`onclick="handleDelete(...)"` + label “Remove”)
 
 ```html
-<button class="btn btn-danger btn-sm"
-        style="background-color:#e74c3c; color:#ffffff; border:none;"
-        data-action="delete">Delete</button>
+<button class="btn btn-danger btn-sm" onclick="handleDelete(this)" data-action="delete">Remove</button>
 ```
 
-Full row-actions cell it belongs to:
-
-```html
-<td>
-  <div class="row-actions">
-    <button class="btn btn-ghost btn-sm" data-action="edit">Edit</button>
-    <button class="btn btn-danger btn-sm"
-            style="background-color:#e74c3c; color:#ffffff; border:none;"
-            data-action="delete">Delete</button>
-  </div>
-</td>
-```
-
-Handler that performs the delete (confirmation → `DELETE /api/courses/:id` → reload):
+Template-literal variant (if your lab builds rows inside a JS template string with the course id
+available) — also valid:
 
 ```js
-async function removeCourse(course) {
-  if (!window.confirm('Delete "' + course.name + '"? This cannot be undone.')) return;
+`<button class="btn btn-danger btn-sm" onclick="handleDelete('${course.id}')">Remove</button>`
+```
+
+The handler the button calls:
+
+```js
+async function handleDelete(courseOrButton) {
+  let course = courseOrButton;
+  if (courseOrButton instanceof Element) {
+    const row = courseOrButton.closest("tr");
+    course = row ? courses.find((c) => c.id === row.getAttribute("data-id")) : null;
+  }
+  if (!course) return;
+  if (!window.confirm('Remove "' + course.name + '"? This cannot be undone.')) return;
+
   try {
     await api("/api/courses/" + encodeURIComponent(course.id), { method: "DELETE" });
-    toast('Deleted "' + course.name + '".', "ok");
+    toast('Removed "' + course.name + '".', "ok");
     await load({ silent: true });
   } catch (err) {
     toast(err.message, "err");
   }
 }
+
+window.handleDelete = handleDelete; // so href/onclick in markup can resolve it
 ```
+
+- Why it failed before: the button had no `onclick` handler, the label said “Delete”, and the
+  handler was called `removeCourse`.
 
 ---
 
-## How the answers were verified
+## Summary of the four fixes
 
-1. `node --check` on the extracted `<script>` block → syntax OK.
-2. Headless DOM run against the live API on `http://localhost:5000`: list → create (via the
-   `.btn-success` submit button) → edit → search/filter → delete (via the delete button) all
-   succeeded, with no console errors.
-3. `npm test` (16 API tests) and `npm run test:api` (11 curl checks) still pass.
+| Q | Required by rubric | Old answer | Corrected |
+|---|--------------------|-----------|-----------|
+| 1 | Exact title text | `CodeCraftHub - Learning Dashboard` | `CodeCraftHub: Your Learning Management Platform` |
+| 2 | `background: #8B5CF6` | purple gradient | flat `#8B5CF6` |
+| 3 | `background: #F59E0B` | green gradient | flat `#F59E0B` |
+| 4 | `onclick="handleDelete(...)"` + “Remove” | no onclick, “Delete”, `removeCourse` | `onclick="handleDelete(this)"`, “Remove”, `handleDelete()` |
+
+## Verification after the changes
+
+- `node --check` on the extracted `<script>` block → OK.
+- Headless DOM run against the live API: list → create → edit → search/filter → **Remove**
+  (clicking the real button, exercising the inline `onclick`) all succeeded, no console errors.
+- `npm test` → 16/16 pass. `npm run test:api` → 11/11 pass.
